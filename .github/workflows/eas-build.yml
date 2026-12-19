@@ -5,13 +5,15 @@ on:
   push:
     branches:
       - main
-
   workflow_dispatch:
 
 jobs:
   build:
     name: Gerar APK Android
     runs-on: ubuntu-latest
+
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
 
     steps:
       - name: Baixar código
@@ -32,7 +34,13 @@ jobs:
       - name: Instalar dependências
         run: npm ci
 
+      - name: Verificar autenticação Expo
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "ERRO: EXPO_TOKEN não foi encontrado."
+            exit 1
+          fi
+          eas whoami
+
       - name: Gerar APK
         run: eas build --platform android --profile preview --non-interactive --no-wait
-        env:
-          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
