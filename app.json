@@ -1,12 +1,13 @@
 {
   "expo": {
-    "name": "PlanejAI",
+    "name": "PlanejAI - Organização financeira simplificada",
     "slug": "planejai-app",
+    "owner": "kathillens-team",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
-    "icon": "./assets/icon.png",
+    "icon": "./assets/logo-PlanejAI.png",
     "splash": {
       "image": "./assets/logo-PlanejAI.png",
       "resizeMode": "contain",
@@ -28,9 +29,9 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png",
+        "foregroundImage": "./assets/logo-PlanejAI.png",
+        "backgroundImage": "./assets/logo-PlanejAI.png",
+        "monochromeImage": "./assets/logo-PlanejAI.png",
         "backgroundColor": "#F8FAFC"
       },
       "package": "com.planejaiteam.planejaiapp"
@@ -41,7 +42,7 @@
     },
     "extra": {
       "eas": {
-        "projectId": "d4098eb7-18f1-4ca6-b3c0-a419a0d7d458"
+        "projectId": "0f058f05-449b-47e5-97df-fa7ddd8ae93e"
       }
     }
   }

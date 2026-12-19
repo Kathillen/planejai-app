@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "PlanejAI",
+    "slug": "planejai-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/logo-PlanejAI.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F8FAFC"
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/logo-PlanejAI.png",
+          "imageWidth": 180,
+          "resizeMode": "contain",
+          "backgroundColor": "#F8FAFC"
+        }
+      ]
+    ],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png",
+        "backgroundColor": "#F8FAFC"
+      },
+      "package": "com.planejaiteam.planejaiapp"
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/logo-PlanejAI.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "d4098eb7-18f1-4ca6-b3c0-a419a0d7d458"
+      }
+    }
+  }
+}

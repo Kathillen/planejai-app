@@ -74,7 +74,7 @@ export default function App() {
 
     // Horário do teste
     const data = new Date();
-    data.setHours(22, 10, 0, 0);
+    data.setHours(23, 15, 0, 0);
 
     // Se já passou das 22:05, agenda para amanhã
     if (data <= new Date()) {
