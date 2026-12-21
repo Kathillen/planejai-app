@@ -9,8 +9,8 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: '#2563EB',
-        secondary: '#0F172A',
+        primary: '#5EAC03', 
+        secondary: '#2563EB',
         background: '#F8FAFC',
       },
     },

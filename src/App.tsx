@@ -1,120 +1,187 @@
 
-import * as Notifications from 'expo-notifications';
-import { useEffect } from 'react';
-import { useState } from "react";
-import {
-  SafeAreaProvider,
-  SafeAreaView,
-} from "react-native-safe-area-context";
+import * as Notifications from "expo-notifications";
+import { useEffect } from "react";
+import { View, ActivityIndicator, Platform  } from "react-native";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
-import HomeScreen from "./screens/Home";
-import TransactionsScreen from "./screens/Transactions";
-import GoalsScreen from "./screens/Goals";
-import ProfileScreen from "./screens/Profile";
-
-import { BottomNav, TabName } from "./components/BottomNav";
+import { AuthProvider, useAuth } from "./contexts/AuthContext";
 import { SplashIntro } from "./components/SplashIntro";
 
-// Fora do componente App
+import Login from "./pages/login";
+import Cadastro from "./pages/cadastro";
+import Demo from "./pages/demo";
+
+import Inicio from "./pages/inicio";
+import Perfil from "./pages/perfil";
+import Transacoes from "./pages/transactions";
+import PlanejeAqui from "./pages/planejeaqui";
+
+import { PrivateLayout } from "./layouts/PrivateLayout";
+
+const Stack = createNativeStackNavigator();
+
 Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldShowBanner: true,
-    shouldShowList: true,
-    shouldPlaySound: true,
-    shouldSetBadge: false,
-  }),
+    handleNotification: async () => ({
+        shouldShowBanner: true,
+        shouldShowList: true,
+        shouldPlaySound: true,
+        shouldSetBadge: false,
+    }),
 });
 
-export default function App() {
-  const [activeTab, setActiveTab] = useState<TabName>("inicio");
+function InicioScreen() {
+    return (
+        <PrivateLayout title="inicio">
+            <Inicio />
+        </PrivateLayout>
+    );
+}
 
-  function renderScreen() {
-    switch (activeTab) {
-      case "inicio":
-        return <HomeScreen />;
+function TransacoesScreen() {
+    return (
+        <PrivateLayout title="transacoes">
+            <Transacoes />
+        </PrivateLayout>
+    );
+}
 
-      case "transacoes":
-        return <TransactionsScreen />;
+function PlanejeAquiScreen() {
+    return (
+        <PrivateLayout title="planejeaqui">
+            <PlanejeAqui />
+        </PrivateLayout>
+    );
+}
 
-      case "metas":
-        return <GoalsScreen />;
+function PerfilScreen() {
+    return (
+        <PrivateLayout hideHeader>
+            <Perfil />
+        </PrivateLayout>
+    );
+}
 
-      case "perfil":
-        return <ProfileScreen />;
+function AppNavigator() {
+    const { user, loading } = useAuth();
 
-      default:
-        return <HomeScreen />;
+    if (loading) {
+        return (
+            <View className="flex-1 items-center justify-center bg-background">
+                <ActivityIndicator size="large" color="#068E64" />
+            </View>
+        );
     }
-  }
+
+    return (
+        <NavigationContainer>
+            <Stack.Navigator 
+            screenOptions={{
+                headerShown: false,
+                animation: "slide_from_right",
+                animationDuration: 600,
+            }}>
+                {!user ? (
+                    <>
+                        <Stack.Screen name="Login" component={Login} />
+                        <Stack.Screen name="Cadastro" component={Cadastro} />
+                        <Stack.Screen name="Demo" component={Demo} />
+                    </>
+                ) : (
+                    <>
+                        <Stack.Screen name="Inicio" component={InicioScreen} />
+                        <Stack.Screen name="Transacoes" component={TransacoesScreen} />
+                        <Stack.Screen name="PlanejeAqui" component={PlanejeAquiScreen} />
+                        <Stack.Screen name="Perfil" component={PerfilScreen} />
+                    </>
+                )}
+            </Stack.Navigator>
+        </NavigationContainer>
+    );
+}
+
+function AppContent() {
+
+    const { loading } = useAuth();
 
     useEffect(() => {
-  async function configurarNotificacao() {
-    // Cria o canal de notificações no Android
-    await Notifications.setNotificationChannelAsync('lembretes', {
-      name: 'Lembretes PlanejAI',
-      importance: Notifications.AndroidImportance.MAX,
-      sound: 'default',
-    });
+        if (Platform.OS === "web") {
+            return;
+        }
 
-    // Solicita permissão
-    const { status: existingStatus } =
-      await Notifications.getPermissionsAsync();
+        async function configurarNotificacao() {
+            try {
+                await Notifications.setNotificationChannelAsync("lembretes", {
+                    name: "Lembretes PlanejAI",
+                    importance: Notifications.AndroidImportance.MAX,
+                    sound: "default",
+                });
 
-    let finalStatus = existingStatus;
+                const { status: existingStatus } =
+                    await Notifications.getPermissionsAsync();
 
-    if (existingStatus !== 'granted') {
-      const { status } = await Notifications.requestPermissionsAsync();
-      finalStatus = status;
-    }
+                let finalStatus = existingStatus;
 
-    if (finalStatus !== 'granted') {
-      console.log('Permissão de notificação não concedida');
-      return;
-    }
+                if (existingStatus !== "granted") {
+                    const { status } =
+                        await Notifications.requestPermissionsAsync();
+                    finalStatus = status;
+                }
 
-    // Horário do teste
-    const data = new Date();
-    data.setHours(23, 15, 0, 0);
+                if (finalStatus !== "granted") return;
 
-    // Se já passou das 22:05, agenda para amanhã
-    if (data <= new Date()) {
-      data.setDate(data.getDate() + 1);
-    }
+                const notificacoes =
+                    await Notifications.getAllScheduledNotificationsAsync();
 
-    await Notifications.scheduleNotificationAsync({
-      content: {
-        title: 'PlanejAI 💙',
-        body: 'Está na hora de conferir sua organização financeira!',
-        sound: 'default',
-      },
-      trigger: {
-        type: Notifications.SchedulableTriggerInputTypes.DATE,
-        date: data,
-        channelId: 'lembretes',
-      },
-    });
+                for (const notificacao of notificacoes) {
+                    if (notificacao.content.title === "PlanejAI 💙") {
+                        await Notifications.cancelScheduledNotificationAsync(
+                            notificacao.identifier
+                        );
+                    }
+                }
 
-    console.log('Notificação agendada para:', data);
-  }
+                const data = new Date();
+                data.setHours(23, 15, 0, 0);
 
-  configurarNotificacao();
-}, []);
+                if (data <= new Date()) {
+                    data.setDate(data.getDate() + 1);
+                }
 
-  return (
-    <SafeAreaProvider>
-      <SplashIntro>
-        <SafeAreaView
-          className="flex-1 bg-background"
-          edges={["top", "left", "right"]}
-        >
-          {renderScreen()}
+                await Notifications.scheduleNotificationAsync({
+                    content: {
+                        title: "PlanejAI 💙",
+                        body: "Está na hora de conferir sua organização financeira!",
+                        sound: "default",
+                    },
+                    trigger: {
+                        type: Notifications.SchedulableTriggerInputTypes.DATE,
+                        date: data,
+                        channelId: "lembretes",
+                    },
+                });
+            } catch (error) {
+                console.error("Erro ao configurar notificações:", error);
+            }
+        }
 
-          <BottomNav
-            activeTab={activeTab}
-            onChange={setActiveTab}
-          />
-        </SafeAreaView>
-      </SplashIntro>
-    </SafeAreaProvider>
-  );
+        configurarNotificacao();
+    }, []);
+
+    return (
+        <SplashIntro isReady={!loading}>
+            <AppNavigator />
+        </SplashIntro>
+    );
+}
+
+export default function App() {
+    return (
+        <SafeAreaProvider>
+            <AuthProvider>
+                <AppContent />
+            </AuthProvider>
+        </SafeAreaProvider>
+    );
 }

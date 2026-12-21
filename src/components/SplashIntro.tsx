@@ -1,127 +1,161 @@
 
-import { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, type ReactNode } from "react";
 import {
-  Animated,
-  Image,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+    Animated,
+    Easing,
+    Dimensions,
+    Image,
+    Text,
+    View,
+    StyleSheet
+} from "react-native";
+
+import logoPlanejAI from "../../public/logo-PlanejAI.png";
 
 interface SplashIntroProps {
-  children: React.ReactNode;
+    children: ReactNode;
+    isReady: boolean;
 }
 
-export function SplashIntro({ children }: SplashIntroProps) {
-  const [visible, setVisible] = useState(true);
+const { width } = Dimensions.get("window");
+const { height } = Dimensions.get("window");
 
-  const opacity = useRef(new Animated.Value(0)).current;
-  const scale = useRef(new Animated.Value(0.8)).current;
-  const textOpacity = useRef(new Animated.Value(0)).current;
-  const textTranslate = useRef(new Animated.Value(15)).current;
+export function SplashIntro({ children, isReady }: SplashIntroProps) {
+    const [animationFinished, setAnimationFinished] = useState(false);
 
-  useEffect(() => {
-    Animated.sequence([
-      Animated.parallel([
-        Animated.timing(opacity, {
-          toValue: 1,
-          duration: 650,
-          useNativeDriver: false,
-        }),
-        Animated.spring(scale, {
-          toValue: 1,
-          friction: 6,
-          tension: 60,
-          useNativeDriver: false,
-        }),
-      ]),
-      Animated.parallel([
-        Animated.timing(textOpacity, {
-          toValue: 1,
-          duration: 450,
-          useNativeDriver: false,
-        }),
-        Animated.timing(textTranslate, {
-          toValue: 0,
-          duration: 450,
-          useNativeDriver: false,
-        }),
-      ]),
-      Animated.delay(500),
-      Animated.timing(opacity, {
-        toValue: 0,
-        duration: 350,
-        useNativeDriver: false,
-      }),
-    ]).start(() => {
-      setVisible(false);
-    });
-  }, []);
+    const logoX = useRef(new Animated.Value(-width)).current;
+    const sloganOpacity = useRef(new Animated.Value(0)).current;
+    const sloganY = useRef(new Animated.Value(width)).current;
+    const footerY = useRef(new Animated.Value(height)).current;
+    const footerOpacity = useRef(new Animated.Value(0)).current;
+    const splashOpacity = useRef(new Animated.Value(1)).current;
 
-  return (
-    <View style={styles.container}>
-      {children}
+    const [showSplash, setShowSplash] = useState(true);
 
-      {visible && (
-        <View style={styles.overlay}>
-          <Animated.View
-            style={{
-              alignItems: 'center',
-              opacity,
-              transform: [{ scale }],
-            }}
-          >
-            <Image
-              source={require('../../assets/logo-PlanejAI.png')}
-              style={styles.logo}
-              resizeMode="contain"
-            />
+    useEffect(() => {
+        const animation = Animated.sequence([
+            Animated.timing(logoX, {
+                toValue: 0,
+                duration: 1000,
+                easing: Easing.out(Easing.cubic),
+                useNativeDriver: true,
+            }),
 
-            <Animated.View
-              style={{
-                opacity: textOpacity,
-                transform: [{ translateY: textTranslate }],
-                alignItems: 'center',
-              }}
-            >
-              <Text style={styles.title}>PlanejAI</Text>
-              <Text style={styles.subtitle}>
-                Sua vida financeira em equilíbrio.
-              </Text>
-            </Animated.View>
-          </Animated.View>
+            Animated.parallel([
+                Animated.timing(sloganOpacity, {
+                    toValue: 1,
+                    duration: 600,
+                    useNativeDriver: true,
+                }),
+                Animated.timing(sloganY, {
+                    toValue: 0,
+                    duration: 600,
+                    useNativeDriver: true,
+                }),
+            ]),
+
+            Animated.parallel([
+                Animated.timing(footerY, {
+                    toValue: 0,
+                    duration: 500,
+                    useNativeDriver: true,
+                }),
+                Animated.timing(footerOpacity, {
+                    toValue: 1,
+                    duration: 500,
+                    useNativeDriver: true,
+                }),
+            ]),
+
+            Animated.delay(800),
+        ]);
+
+        animation.start(({ finished }) => {
+            if (finished) {
+                setAnimationFinished(true);
+            }
+        });
+
+        return () => animation.stop();
+    }, []);
+
+    useEffect(() => {
+        if (!animationFinished || !isReady || !showSplash) return;
+
+        Animated.timing(splashOpacity, {
+            toValue: 0,
+            duration: 600,
+            easing: Easing.out(Easing.ease),
+            useNativeDriver: true,
+        }).start(({ finished }) => {
+            if (finished) {
+                setShowSplash(false);
+            }
+        });
+    }, [animationFinished, isReady, showSplash]);
+
+    return (
+        <View style={{ flex: 1 }}>
+            {!showSplash && isReady ? children : null}
+
+            {showSplash && (
+                    <Animated.View
+                        style={{
+                            position: "absolute",
+                            top: 0,
+                            bottom: 0,
+                            left: 0,
+                            right: 0,
+                            zIndex: 999,
+                            backgroundColor: "#F9FAFB",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            opacity: splashOpacity,
+                        }}
+                    >
+                    <Animated.View
+                        className=" items-center justify-center"
+                        style={{
+                            position: "absolute",
+                            left: "6%",
+                            top: "50%",
+                            width: 180,
+                            height: 180,
+                            marginTop: -90,
+                            transform: [ { translateX: logoX }, ],
+                            zIndex: 2,
+                        }}
+                    >
+                        <Image
+                            source={logoPlanejAI}
+                            resizeMode="contain"
+                            style={{
+                                width: 170,
+                                height: 170,
+                            }}
+                        />
+                    </Animated.View>
+
+                    <Animated.View
+                        className="items-center justify-center"
+                        style={{
+                            opacity: sloganOpacity,
+                            marginTop: -42,
+                            transform: [{ translateX: sloganY }],
+                            left: "24%",
+                            zIndex: 1,
+                        }}
+                    >
+                        <Text className="text-secondary text-xl font-bold">
+                            Organize hoje.
+                        </Text>
+                        <Text className="text-primary text-xl font-bold">
+                            Conquiste amanhã.
+                        </Text>
+                    </Animated.View>
+
+                </Animated.View>
+            )}
         </View>
-      )}
-    </View>
-  );
+    );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#F8FAFC',
-  },
-  overlay: {
-    ...StyleSheet.absoluteFill,
-    backgroundColor: '#F8FAFC',
-    alignItems: 'center',
-    justifyContent: 'center',
-    zIndex: 10,
-  },
-  logo: {
-    width: 130,
-    height: 130,
-    marginBottom: 18,
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: '700',
-    color: '#0F172A',
-    letterSpacing: -0.8,
-  },
-  subtitle: {
-    marginTop: 6,
-    fontSize: 13,
-    color: '#64748B',
-  },
-});

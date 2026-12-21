@@ -1,0 +1,8 @@
+
+
+export const TransactionsIcon = ({ size = 32, color = "black" }: any) => {
+
+    return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height={size} width={size}fill={color}><path d="M7,21L2,16l5-5l1.43,1.4L5.83,15H21v2H5.83l2.6,2.6L7,21Zm10-8l-1.42-1.4L18.18,9H3V7H18.18l-2.6-2.6L17,3l5,5l-5,5Z"/></svg>
+    );
+};
