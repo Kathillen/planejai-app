@@ -8,16 +8,6 @@
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "icon": "./public/logo-PlanejAI.png",
-    "plugins": [
-      [
-        {
-          "image": "./public/logo_planejai_app.png",
-          "imageWidth": 120,
-          "resizeMode": "contain",
-          "backgroundColor": "#F8FAFC"
-        }
-      ]
-    ],
     "ios": {
       "supportsTablet": true
     },
