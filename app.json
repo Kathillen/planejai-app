@@ -10,7 +10,6 @@
     "icon": "./public/logo-PlanejAI.png",
     "plugins": [
       [
-        "expo-splash-screen",
         {
           "image": "./public/logo_planejai_app.png",
           "imageWidth": 120,

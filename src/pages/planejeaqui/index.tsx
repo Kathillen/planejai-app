@@ -99,7 +99,7 @@ export default function PlanejeAqui() {
 
                     <View>
                         <Text className="text-[15px] font-medium text-[#171D2B]">
-                            Metas de Outubro
+                            Metas
                         </Text>
 
                         <Text className="text-[12px] text-gray-500">

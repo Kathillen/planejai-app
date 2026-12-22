@@ -99,61 +99,63 @@ export function SplashIntro({ children, isReady }: SplashIntroProps) {
             {!showSplash && isReady ? children : null}
 
             {showSplash && (
-                    <Animated.View
+                <Animated.View
+                    style={{
+                        position: "absolute",
+                        top: 0,
+                        bottom: 0,
+                        left: 0,
+                        right: 0,
+                        zIndex: 999,
+                        backgroundColor: "#F9FAFB",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        opacity: splashOpacity,
+                    }}
+                >
+                    <View
                         style={{
-                            position: "absolute",
-                            top: 0,
-                            bottom: 0,
-                            left: 0,
-                            right: 0,
-                            zIndex: 999,
-                            backgroundColor: "#F9FAFB",
+                            width: "100%",
+                            flexDirection: "row",
                             alignItems: "center",
                             justifyContent: "center",
-                            opacity: splashOpacity,
+                            paddingHorizontal: 16,
                         }}
                     >
-                    <Animated.View
-                        className=" items-center justify-center"
-                        style={{
-                            position: "absolute",
-                            left: "6%",
-                            top: "50%",
-                            width: 180,
-                            height: 180,
-                            marginTop: -90,
-                            transform: [ { translateX: logoX }, ],
-                            zIndex: 2,
-                        }}
-                    >
-                        <Image
-                            source={logoPlanejAI}
-                            resizeMode="contain"
+                        <Animated.View
+                            className="items-center justify-center"
                             style={{
-                                width: 170,
-                                height: 170,
+                                width: 180,
+                                height: 180,
+                                transform: [{ translateX: logoX }],
+                                zIndex: 2,
                             }}
-                        />
-                    </Animated.View>
-
-                    <Animated.View
-                        className="items-center justify-center"
-                        style={{
-                            opacity: sloganOpacity,
-                            marginTop: -42,
-                            transform: [{ translateX: sloganY }],
-                            left: "24%",
-                            zIndex: 1,
-                        }}
-                    >
-                        <Text className="text-secondary text-xl font-bold">
-                            Organize hoje.
-                        </Text>
-                        <Text className="text-primary text-xl font-bold">
-                            Conquiste amanhã.
-                        </Text>
-                    </Animated.View>
-
+                        >
+                            <Image
+                                source={logoPlanejAI}
+                                resizeMode="contain"
+                                style={{ width: 170, height: 170 }}
+                            />
+                        </Animated.View>
+                        
+                        <Animated.View
+                            className="items-center justify-center"
+                            style={{
+                                opacity: sloganOpacity,
+                                transform: [{ translateX: sloganY }],
+                                marginLeft: -20,
+                                top: -10,
+                                zIndex: 1,
+                            }}
+                        >
+                            <Text className="text-secondary text-xl font-bold">
+                                Organize hoje.
+                            </Text>
+                            <Text className="text-primary text-xl font-bold">
+                                Conquiste amanhã.
+                            </Text>
+                        </Animated.View>
+                    </View>
                 </Animated.View>
             )}
         </View>

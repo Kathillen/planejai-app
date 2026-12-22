@@ -31,7 +31,7 @@ export function Header({ title, subtitle }: HeaderProps) {
                     </View>
 
                     <Pressable
-                        onPress={() => navigation.navigate("Perfil")}
+                        onPress={() => navigation.navigate("PlanejAI - Perfil")}
                         accessibilityRole="button"
                         accessibilityLabel="Acessar perfil"
                     >

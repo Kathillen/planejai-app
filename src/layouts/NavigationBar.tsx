@@ -10,9 +10,9 @@ export function NavigationBar() {
     const route = useRoute();
 
     const navigationItems = [
-        { title: "Início", screen: "Inicio", icon: HomeIcon },
-        { title: "Planeje Aqui", screen: "PlanejeAqui", icon: PlanejeAquiIcon },
-        { title: "Transações", screen: "Transacoes", icon: TransactionsIcon },
+        { title: "Inicio", screen: "PlanejAI - Inicio", icon: HomeIcon },
+        { title: "Planeje Aqui", screen: "PlanejAI - Planeje Aqui", icon: PlanejeAquiIcon },
+        { title: "Transações", screen: "PlanejAI - Transacoes", icon: TransactionsIcon },
     ] as const;
 
     return (

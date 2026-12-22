@@ -90,10 +90,10 @@ function AppNavigator() {
                     </>
                 ) : (
                     <>
-                        <Stack.Screen name="Inicio" component={InicioScreen} />
-                        <Stack.Screen name="Transacoes" component={TransacoesScreen} />
-                        <Stack.Screen name="PlanejeAqui" component={PlanejeAquiScreen} />
-                        <Stack.Screen name="Perfil" component={PerfilScreen} />
+                        <Stack.Screen name="PlanejAI - Inicio" component={InicioScreen} />
+                        <Stack.Screen name="PlanejAI - Transacoes" component={TransacoesScreen} />
+                        <Stack.Screen name="PlanejAI - Planeje Aqui" component={PlanejeAquiScreen} />
+                        <Stack.Screen name="PlanejAI - Perfil" component={PerfilScreen} />
                     </>
                 )}
             </Stack.Navigator>
