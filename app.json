@@ -7,18 +7,13 @@
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
-    "icon": "./assets/logo-PlanejAI.png",
-    "splash": {
-      "image": "./assets/logo-PlanejAI.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#F8FAFC"
-    },
+    "icon": "./public/logo-PlanejAI.png",
     "plugins": [
       [
         "expo-splash-screen",
         {
-          "image": "./assets/logo-PlanejAI.png",
-          "imageWidth": 180,
+          "image": "./public/logo_planejai_app.png",
+          "imageWidth": 120,
           "resizeMode": "contain",
           "backgroundColor": "#F8FAFC"
         }
@@ -29,16 +24,14 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/logo-PlanejAI.png",
-        "backgroundImage": "./assets/logo-PlanejAI.png",
-        "monochromeImage": "./assets/logo-PlanejAI.png",
+        "foregroundImage": "./public/logo_planejai_app.png",
         "backgroundColor": "#F8FAFC"
       },
       "package": "com.planejaiteam.planejaiapp"
     },
     "web": {
       "bundler": "metro",
-      "favicon": "./assets/logo-PlanejAI.png"
+      "favicon": "./public/logo-PlanejAI.png"
     },
     "extra": {
       "eas": {

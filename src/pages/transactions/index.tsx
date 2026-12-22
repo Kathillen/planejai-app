@@ -186,7 +186,11 @@ export default function Transactions() {
                     <Image
                         source={zupNatal}
                         resizeMode="contain"
-                        className="w-[90px] h-[80px] rounded-md"
+                        className=" rounded-md"
+                        style={{
+                            width: "100px",
+                            height: "100px"
+                        }}
                     />
                 </View>
 

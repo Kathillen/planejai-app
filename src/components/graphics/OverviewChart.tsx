@@ -152,9 +152,11 @@ export function OverviewChart({
 
                                             {item.value > 0 && (
                                                 <Text
-                                                    className="absolute font-medium text-[10px] text-black"
+                                                    className="absolute w-[50px] font-medium text-[10px] text-[#000305]"
                                                     style={{
                                                         bottom: `${barHeight}%`,
+                                                        zIndex: 10,
+                                                        left: 68,
                                                         transform: [
                                                             { translateY: 12 },
                                                         ],
@@ -167,7 +169,7 @@ export function OverviewChart({
                                             <View
                                                 className="w-[36px] max-w-[75%] bg-[#000305] rounded-t-[9px]"
                                                 style={{
-                                                    height: `${barHeight}%`,
+                                                    height: `${Math.max(barHeight, item.value > 0 ? 3 : 0)}%`,
                                                 }}
                                             />
 
@@ -211,8 +213,6 @@ export function OverviewChart({
         </View>
     );
 }
-
-
 
 interface OverviewChartPerCategoryProps {
     allValues: number;
@@ -372,9 +372,9 @@ export function OverviewChartPerCategory({
             </View>
 
             {/* Card do gráfico */}
-            <View className="w-full flex-row relative mt-5 bg-white justify-center shadow-md rounded-[20px] border-2 border-gray-100">
+            <View className="w-full flex-row relative bg-white justify-center mt-[20px] shadow-md rounded-[20px] border-2 border-gray-100">
 
-                <View className="p-5 w-[94%] h-[330px]">
+                <View className=" w-[94%] h-[330px]">
 
                     {isLoading ? (
                         renderSkeleton()
@@ -421,61 +421,57 @@ export function OverviewChartPerCategory({
 
                                 {/* Barras */}
                                 <View className="relative z-10 flex-col justify-around h-full">
-
                                     {chartData.map((item) => {
-
-                                        const barWidth =
-                                            (item.value / chartMax) * 100;
-
+                                        const barWidth = (item.value / chartMax) * 100;
+                                        const isLarge = barWidth >= 70;
+                                    
                                         return (
                                             <View
                                                 key={item.id}
                                                 className="relative w-full h-[32px] flex-row items-center"
                                             >
-
                                                 {/* Barra horizontal */}
                                                 <View
-                                                    className="relative h-full bg-third rounded-r-[10px]"
+                                                    className="absolute left-0 h-full bg-[#000305] rounded-r-[10px] justify-center"
                                                     style={{
                                                         width: `${barWidth}%`,
                                                     }}
                                                 >
-
-                                                    {/* Valor da categoria */}
-                                                    {item.value > 0 && (
+                                                    {/* Valor dentro da barra grande */}
+                                                    {item.value > 0 && isLarge && (
                                                         <Text
-                                                            className={`absolute top-1/2 font-semibold text-[12px] ${
-                                                                item.value <= 250
-                                                                    ? "text-third"
-                                                                    : "text-white"
-                                                            }`}
-                                                            style={{
-                                                                right:
-                                                                    item.value <= 250
-                                                                        ? -58
-                                                                        : 10,
-                                                                transform: [
-                                                                    { translateY: -8 },
-                                                                ],
-                                                            }}
+                                                            className="absolute right-2 text-white font-semibold text-[11px]"
                                                             numberOfLines={1}
                                                         >
-                                                            R$ {item.value.toLocaleString(
-                                                                "pt-BR",
-                                                                {
-                                                                    minimumFractionDigits: 2,
-                                                                    maximumFractionDigits: 2,
-                                                                }
-                                                            )}
+                                                            R$ {item.value.toLocaleString("pt-BR", {
+                                                                minimumFractionDigits: 2,
+                                                                maximumFractionDigits: 2,
+                                                            })}
                                                         </Text>
                                                     )}
-
                                                 </View>
-
+                                                
+                                                {/* Valor imediatamente depois da barra */}
+                                                {item.value > 0 && !isLarge && (
+                                                    <Text
+                                                        className="absolute text-[#000305] font-semibold text-[11px]"
+                                                        style={{
+                                                            left: `${barWidth}%`,
+                                                            marginLeft: 6,
+                                                            maxWidth: "45%",
+                                                        }}
+                                                        numberOfLines={1}
+                                                        adjustsFontSizeToFit
+                                                    >
+                                                        R$ {item.value.toLocaleString("pt-BR", {
+                                                            minimumFractionDigits: 2,
+                                                            maximumFractionDigits: 2,
+                                                        })}
+                                                    </Text>
+                                                )}
                                             </View>
                                         );
                                     })}
-
                                 </View>
 
                             </View>

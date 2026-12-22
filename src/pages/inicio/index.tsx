@@ -116,11 +116,14 @@ export default function Inicio() {
     return (
         <View className="min-h-screen w-[86%] self-center flex-col items-center gap-4 bg-background">
 
-            {/* Modal do ZUP */}
-            <ZupModal isLoading={isLoading} />
+            <View className="mt-10 w-full">
+                {/* Modal do ZUP */}
+            <ZupModal isLoading={isLoading}  />
+            </View>
+            
 
             {/* Gráfico financeiro */}
-            <View className="mt-8 w-full">
+            <View className="mt-4 w-full">
 
                 <OverviewChart
                     currentBalance={data?.monthly_income ?? 0}

@@ -77,7 +77,7 @@ export default function PlanejeAqui() {
 
             <ScrollView
                 className="flex-1"
-                contentContainerClassName="px-5 pt-7 pb-36"
+                contentContainerClassName="px-5 pt-4 pb-36"
                 showsVerticalScrollIndicator={false}
             >
 
@@ -129,7 +129,7 @@ export default function PlanejeAqui() {
                 }}
                 className="
                     absolute
-                    bottom-[105px]
+                    bottom-[40px]
                     right-5
                     w-14 h-14
                     rounded-full

@@ -1,6 +1,6 @@
-
 import type { ReactNode } from "react";
 import { View, ScrollView } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 interface LayoutDefaultProps {
     header?: ReactNode;
@@ -17,31 +17,26 @@ export function LayoutDefault({
 }: LayoutDefaultProps) {
 
     return (
-        <View className="flex-1 bg-background">
-
-            {/* Cabeçalho */}
-            <View className="w-full px-6 py-4">
-                {header}
-            </View>
-
-            {/* Conteúdo da página */}
+        <SafeAreaView className="flex-1 bg-background" edges={["top"]}>
             {scrollable ? (
-                <ScrollView
-                    className="flex-1"
-                    showsVerticalScrollIndicator={false}
-                    keyboardShouldPersistTaps="handled"
-                >
+                <ScrollView className="flex-1" showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+                    <View className="w-full px-6 py-4">
+                        {header}
+                    </View>
+
                     {children}
                 </ScrollView>
             ) : (
                 <View className="flex-1">
+                    <View className="w-full px-6 py-4">
+                        {header}
+                    </View>
+
                     {children}
                 </View>
             )}
 
-            {/* Barra de navegação */}
             {navigation}
-
-        </View>
+        </SafeAreaView>
     );
 }

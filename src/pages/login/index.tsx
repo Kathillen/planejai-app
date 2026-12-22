@@ -115,7 +115,7 @@ export default function Login() {
                 >
 
                     {/* Painel de login */}
-                    <View className="relative h-[96vh] bg-background w-full rounded-t-[40px] px-8 pt-12 top-16 pb-10">
+                    <View className="flex-1 bg-background w-full rounded-t-[40px] px-8 pt-12 pb-6 max-h-[80vh]">
 
                         {/* Mascote ZUP */}
                         <Image
@@ -264,20 +264,11 @@ export default function Login() {
                                     {isSubmitting ? "Entrando..." : "Entrar"}
                                 </Button>
 
-                                <Image
-                                        source={logoPlanejai}
-                                        resizeMode="contain"
-                                        className="w-full absolute -bottom-24 self-center"
-                                        style={{
-                                            width: 64,
-                                            height: 64,
-                                        }}
-                                    />
+                                
 
                             </View>
 
                         </View>
-
                     </View>
 
                 </ScrollView>

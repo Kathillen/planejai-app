@@ -1,5 +1,5 @@
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import {
     Animated,
     Pressable,
@@ -14,42 +14,46 @@ interface ButtonToggleProps {
 
 export function ButtonToggle({ values, onChange }: ButtonToggleProps) {
     const [isSelected, setIsSelected] = useState(0);
+    const [containerWidth, setContainerWidth] = useState(0);
+
     const translateX = useRef(new Animated.Value(0)).current;
+
+    const segmentWidth = containerWidth / values.length;
 
     const handleSelect = (item: string, index: number) => {
         setIsSelected(index);
         onChange(item);
 
-        Animated.spring(translateX, {
-            toValue: index,
+        Animated.timing(translateX, {
+            toValue: index * segmentWidth,
+            duration: 300,
             useNativeDriver: false,
-            speed: 12,
-            bounciness: 4,
         }).start();
     };
 
-    const selectedPosition = translateX.interpolate({
-        inputRange: [0, 1],
-        outputRange: ["0%", "100%"],
-    });
-
     return (
         <View className="relative -top-8 w-full h-[50px] rounded-full bg-[#E5E5EA] p-[6px]">
-            <View className="relative flex-1 flex-row">
-                {/* Fundo do botão selecionado */}
+            <View
+                className="relative flex-1 flex-row overflow-hidden rounded-full"
+                onLayout={(event) => {
+                    setContainerWidth(event.nativeEvent.layout.width);
+                }}
+            >
                 <Animated.View
-                    className="absolute top-0 bottom-0 rounded-full bg-third shadow-lg"
+                    pointerEvents="none"
+                    className="absolute left-0 top-0 bottom-0 rounded-full bg-[#000305] shadow-lg"
                     style={{
-                        width: `${100 / values.length}%`,
-                        left: selectedPosition,
+                        width: segmentWidth,
+                        transform: [{ translateX }],
                     }}
                 />
 
                 {values.map((item, index) => (
                     <Pressable
-                        key={index}
+                        key={item}
                         onPress={() => handleSelect(item, index)}
-                        className="z-10 flex-1 h-full items-center justify-center rounded-full"
+                        className="flex-1 h-full items-center justify-center rounded-full"
+                        style={{ zIndex: 1 }}
                     >
                         <Text
                             className={`font-bold text-[16px] ${
