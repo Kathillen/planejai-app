@@ -1,5 +1,5 @@
 ﻿
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
     View,
     Text,
@@ -98,6 +98,16 @@ export default function Login() {
             setIsSubmitting(false);
         }
     };
+
+    useEffect(() => {
+        if (status !== "success") return;
+
+        const timeout = setTimeout(() => {
+            setIsModalOpen(false);
+        }, 2500);
+
+        return () => clearTimeout(timeout);
+    }, [status]);
 
     return (
         <>
